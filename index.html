@@ -3,589 +3,428 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Talkpush Rollout Studio: India rollout workbook</title>
-<meta name="description" content="An independent sample of Solutions Engineer work for Talkpush: three India rollout plans with workflow maps, bot QA audit, integration scope, cohort funnel, ROI model and a 3-week go-live plan.">
+<title>Rollout Studio: a Solutions Engineer work sample for Talkpush</title>
 <style>
-:root{
-  --bg:#0f1418; --panel:#161d23; --panel2:#1c252d; --line:#2a3640;
-  --text:#e8eef2; --muted:#9db0bd; --dim:#6f8594;
-  --accent:#29c7a3; --accent2:#5aa9ff; --warn:#f2b84b; --bad:#ef6b6b;
-}
-@media (prefers-color-scheme: light){
-  :root{ --bg:#f5f7f8; --panel:#ffffff; --panel2:#eef2f4; --line:#d7e0e5;
-    --text:#14202a; --muted:#4b5f6c; --dim:#71848f; --accent:#0e9f80; --accent2:#2a74d6; --warn:#b07a0a; --bad:#c43b3b; }
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif}
-a{color:var(--accent2)}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-header.hero{padding:44px 0 26px;border-bottom:1px solid var(--line)}
-.kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
-h1{font-size:34px;line-height:1.15;margin:8px 0 10px}
-h2{font-size:22px;margin:0 0 6px}
-h3{font-size:16px;margin:0 0 6px}
-p.lead{font-size:17px;color:var(--muted);max-width:820px;margin:0}
-.note{font-size:12.5px;color:var(--dim)}
-nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px 20px}
-nav.toc a{white-space:nowrap;text-decoration:none;color:var(--muted);font-size:13px;padding:6px 10px;border-radius:6px}
-nav.toc a:hover{background:var(--panel2);color:var(--text)}
-section{padding:34px 0;border-bottom:1px solid var(--line)}
-.sub{color:var(--muted);margin:0 0 18px;max-width:840px}
-.grid{display:grid;gap:14px}
-.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
-@media (max-width:860px){.g3,.g2{grid-template-columns:1fr}h1{font-size:27px}}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
-.pill{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:999px;background:var(--panel2);color:var(--muted);border:1px solid var(--line);margin:0 4px 4px 0}
-.pill.acc{color:var(--accent);border-color:var(--accent)}
-.stat{font-size:26px;font-weight:700;color:var(--accent)}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.tab{cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:9px 14px;border-radius:9px;font-size:14px}
-.tab.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
-.src{font-size:12px;color:var(--dim)}
-.src a{color:var(--dim)}
-/* workflow map */
-.flow{display:flex;flex-wrap:wrap;gap:0;align-items:stretch;margin-top:8px}
-.node{flex:1 1 150px;min-width:150px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:11px;position:relative;margin:0 18px 14px 0}
-.node:not(:last-child)::after{content:"";position:absolute;right:-17px;top:50%;width:16px;height:2px;background:var(--accent)}
-.node .n{font-size:11px;color:var(--accent);font-weight:700;letter-spacing:.05em}
-.node b{display:block;font-size:13.5px;margin:2px 0 4px}
-.node .d{font-size:12.5px;color:var(--muted)}
-.node .sla{font-size:11.5px;color:var(--warn);margin-top:6px}
-.branch{border-left:3px solid var(--bad);padding:8px 12px;background:var(--panel);border-radius:0 8px 8px 0;font-size:13.5px;margin-top:6px}
-/* tables */
-table{width:100%;border-collapse:collapse;font-size:13.5px}
-th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--muted);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
-.tablewrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px}
-/* checklist */
-.chk{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--line)}
-.chk input{margin-top:4px;accent-color:var(--accent);width:16px;height:16px}
-.chk .w{font-size:11px;color:var(--dim);white-space:nowrap}
-.bar{height:10px;background:var(--panel2);border-radius:6px;overflow:hidden;border:1px solid var(--line)}
-.bar > i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
-/* funnel */
-.frow{display:grid;grid-template-columns:150px 1fr 70px;gap:10px;align-items:center;margin:7px 0;font-size:13.5px}
-.fbar{height:22px;background:var(--panel2);border-radius:5px;overflow:hidden;border:1px solid var(--line)}
-.fbar > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .35s}
-.drop{font-size:12px;color:var(--bad)}
-/* calc */
-label.in{display:block;font-size:12.5px;color:var(--muted);margin:10px 0 4px}
-input[type=number]{width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-size:14px}
-.out{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:9px 0;font-size:14px}
-.out b{color:var(--accent)}
-/* timeline */
-.week{border-left:3px solid var(--accent);padding-left:14px;margin-bottom:18px}
-.week ul{margin:6px 0 0;padding-left:18px}
-.week li{margin:3px 0}
-code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
-pre{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;white-space:pre-wrap}
-footer{padding:28px 0 50px;color:var(--dim);font-size:13px}
+  :root{
+    --ink:#1b1f24; --muted:#5b6470; --line:#dfe3e8; --bg:#f7f8fa; --card:#fff;
+    --accent:#2f6fec; --accent-soft:#e8f0ff; --good:#1f8a4c; --warn:#b7791f; --bad:#c53030;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+  header{background:#fff;border-bottom:1px solid var(--line);padding:20px 24px}
+  header h1{margin:0;font-size:22px}
+  header p{margin:6px 0 0;color:var(--muted);font-size:14px;max-width:880px}
+  nav{display:flex;gap:4px;padding:0 24px;background:#fff;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  nav button{border:0;background:none;padding:12px 14px;font-size:14px;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent}
+  nav button.active{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
+  main{max-width:1180px;margin:0 auto;padding:24px}
+  .tab{display:none}.tab.active{display:block}
+  .grid{display:grid;grid-template-columns:360px 1fr;gap:20px}
+  @media (max-width:900px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+  .card h2{font-size:16px;margin:0 0 12px}
+  .card h3{font-size:14px;margin:18px 0 8px}
+  label{display:block;font-size:13px;font-weight:600;margin:12px 0 4px}
+  input[type=text],input[type=number],select,textarea{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;font:inherit;font-size:14px;background:#fff}
+  textarea{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
+  .checks{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:13px}
+  .checks label{font-weight:400;margin:0;display:flex;gap:6px;align-items:center}
+  .row{display:flex;gap:10px}.row>div{flex:1}
+  .btn{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:9px 14px;font-size:14px;cursor:pointer;margin-top:14px}
+  .btn.ghost{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+  .hint{font-size:12px;color:var(--muted)}
+  table{border-collapse:collapse;width:100%;font-size:13px}
+  th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+  th{background:#fafbfc;font-weight:600}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:6px}
+  .kpi{border:1px solid var(--line);border-radius:8px;padding:12px;background:#fff}
+  .kpi .v{font-size:22px;font-weight:700}
+  .kpi .l{font-size:12px;color:var(--muted)}
+  .pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.03em}
+  .pill.high{background:#fde8e8;color:var(--bad)}.pill.med{background:#fdf3e1;color:var(--warn)}.pill.low{background:#e6f4ec;color:var(--good)}
+  .score{font-size:44px;font-weight:800}
+  .mermaid{background:#fff;overflow:auto}
+  ul{padding-left:18px;margin:6px 0;font-size:14px}
+  .card p{font-size:14px}
+  .muted{color:var(--muted)}
+  footer{max-width:1180px;margin:0 auto;padding:10px 24px 40px;color:var(--muted);font-size:12px}
+  .transcript{font-size:13px;border:1px solid var(--line);border-radius:8px;max-height:420px;overflow:auto}
+  .msg{padding:6px 10px;border-bottom:1px solid #f0f2f4}
+  .msg.bot{background:#fafcff}
+  .msg .who{font-weight:700;font-size:11px;text-transform:uppercase;color:var(--muted)}
+  .msg.flag{border-left:3px solid var(--warn)}
 </style>
 </head>
 <body>
-
-<header class="hero">
-  <div class="wrap">
-    <div class="kicker">Independent sample of Solutions Engineer work</div>
-    <h1>Talkpush Rollout Studio: three India rollouts, mapped end to end</h1>
-    <p class="lead">This is how I would scope, build and prove a Talkpush rollout for three kinds of high-volume employers that are growing in India right now. Each plan has a workflow map, a bot QA audit, an integration scope, a cohort funnel, an ROI model and a 3-week go-live plan. Every account signal is dated and linked.</p>
-    <p class="note" style="margin-top:14px">Made by Chirag Kode for the Talkpush Solutions Engineer (Asia) role. Not affiliated with Talkpush or any company named here. Built from public sources only; no customer data. Figures labelled "vendor-stated" come from Talkpush's own site and were not checked independently.</p>
-  </div>
+<header>
+  <h1>Rollout Studio</h1>
+  <p>A working sample built for the <b>Solutions Engineer (Asia)</b> role at Talkpush. It covers three parts of the job: mapping a new customer rollout, auditing a recruiting bot conversation, and finding the leak in a hiring funnel with cohort data. Everything runs in your browser. No data leaves the page.</p>
 </header>
+<nav>
+  <button class="active" data-tab="rollout">1. Rollout spec &amp; ROI</button>
+  <button data-tab="audit">2. Bot conversation audit</button>
+  <button data-tab="funnel">3. Funnel cohort analysis</button>
+</nav>
 
-<nav class="toc"><div class="wrap">
-  <a href="#accounts">1. Accounts</a>
-  <a href="#map">2. Workflow map</a>
-  <a href="#qa">3. Bot QA audit</a>
-  <a href="#integrations">4. Integration scope</a>
-  <a href="#funnel">5. Cohort funnel</a>
-  <a href="#roi">6. ROI model</a>
-  <a href="#golive">7. 3-week go-live</a>
-  <a href="#spec">8. Spec for engineering</a>
-  <a href="#insights">9. Product feedback</a>
-  <a href="#me">10. Why me</a>
-</div></nav>
-
-<main class="wrap">
-
-<!-- 1. ACCOUNTS -->
-<section id="accounts">
-  <h2>1. Three rollouts worth building for</h2>
-  <p class="sub">Pick one. The workflow map, QA audit, integration scope, funnel and ROI model below all switch to match it.</p>
-  <div class="tabs" id="acctTabs"></div>
-  <div class="grid g3" id="acctCards"></div>
-</section>
-
-<!-- 2. MAP -->
-<section id="map">
-  <h2>2. Workflow map: applicant to day one</h2>
-  <p class="sub" id="mapSub"></p>
-  <div class="flow" id="flow"></div>
-  <div id="branches"></div>
-</section>
-
-<!-- 3. QA -->
-<section id="qa">
-  <h2>3. Bot QA audit</h2>
-  <p class="sub">The checklist I would run on every bot flow before go-live and again after the first 500 conversations. Tick what passes. The score weights the checks that cost the most hires when they fail.</p>
-  <div class="grid g2">
-    <div class="card" id="qaList"></div>
+<main>
+<!-- ============ TAB 1 ============ -->
+<section class="tab active" id="tab-rollout">
+  <div class="grid">
     <div class="card">
-      <h3>Audit score</h3>
-      <div class="stat" id="qaScore">0 / 100</div>
-      <div class="bar" style="margin:8px 0 14px"><i id="qaBar"></i></div>
-      <p class="note" id="qaVerdict">Nothing ticked yet.</p>
-      <h3 style="margin-top:18px">How I would test it</h3>
-      <ul style="margin:6px 0 0;padding-left:18px;font-size:13.5px;color:var(--muted)">
-        <li>Run 40 scripted test personas per flow: strong fit, knockout fail, wrong language, slow typer, voice note only, drop-off at each step.</li>
-        <li>Replay 100 real transcripts a week and tag every dead end, repeat question and handoff miss.</li>
-        <li>Track three numbers per step: completion, median time in step, and handoff to recruiter.</li>
-        <li>Any step with a drop above 25% gets rewritten before more ad spend goes in.</li>
-      </ul>
+      <h2>New customer intake</h2>
+      <label>Client name</label><input type="text" id="client" value="Example BPO (Manila + Bangkok)">
+      <label>Industry</label>
+      <select id="industry"><option>BPO / contact center</option><option>Retail</option><option>Logistics &amp; delivery</option><option>Healthcare</option></select>
+      <div class="row">
+        <div><label>Hires / month</label><input type="number" id="hires" value="300" min="1"></div>
+        <div><label>Applicants / hire</label><input type="number" id="aph" value="12" min="1"></div>
+      </div>
+      <label>Candidate channels</label>
+      <div class="checks" id="channels">
+        <label><input type="checkbox" value="Facebook Messenger" checked>Messenger</label>
+        <label><input type="checkbox" value="WhatsApp" checked>WhatsApp</label>
+        <label><input type="checkbox" value="LINE">LINE</label>
+        <label><input type="checkbox" value="SMS">SMS</label>
+        <label><input type="checkbox" value="Web chat" checked>Web chat</label>
+        <label><input type="checkbox" value="Job boards">Job boards</label>
+      </div>
+      <label>Languages</label><input type="text" id="langs" value="English, Tagalog, Thai">
+      <label>ATS / HRIS</label>
+      <select id="ats"><option>None (spreadsheets)</option><option selected>Workday</option><option>SAP SuccessFactors</option><option>Oracle Taleo</option><option>Bullhorn</option><option>Other (REST API)</option></select>
+      <label>Screening steps</label>
+      <div class="checks" id="steps">
+        <label><input type="checkbox" value="knockout" checked>Knockout questions</label>
+        <label><input type="checkbox" value="voice" checked>Voice / English test</label>
+        <label><input type="checkbox" value="typing">Typing test</label>
+        <label><input type="checkbox" value="video">Video interview</label>
+        <label><input type="checkbox" value="schedule" checked>Interview self-scheduling</label>
+        <label><input type="checkbox" value="docs">Document collection</label>
+      </div>
+      <h3>ROI assumptions <span class="hint">(edit to match the client)</span></h3>
+      <div class="row">
+        <div><label>Manual screen (min)</label><input type="number" id="mins" value="15" min="1"></div>
+        <div><label>Recruiter cost $/hr</label><input type="number" id="rate" value="8" min="0" step="0.5"></div>
+      </div>
+      <div class="row">
+        <div><label>Share automated (%)</label><input type="number" id="auto" value="70" min="0" max="100"></div>
+        <div><label>Days to hire today</label><input type="number" id="days" value="14" min="1"></div>
+      </div>
+      <button class="btn" id="build">Build rollout plan</button>
+    </div>
+    <div>
+      <div class="card"><h2>Candidate workflow map</h2><div id="flow" class="mermaid"></div><p class="hint">Generated from the intake. Paste the Mermaid source into Lucidchart or any Mermaid editor to edit it.</p></div>
+      <div class="card" style="margin-top:20px"><h2>Business case</h2><div class="kpis" id="kpis"></div><p class="hint" id="roiNote"></p></div>
+      <div class="card" style="margin-top:20px">
+        <h2>Implementation spec</h2>
+        <div id="spec"></div>
+        <button class="btn ghost" id="copySpec">Copy spec as Markdown</button> <span class="hint" id="copied"></span>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- 4. INTEGRATIONS -->
-<section id="integrations">
-  <h2>4. Integration scope</h2>
-  <p class="sub" id="intSub">What moves between Talkpush and the customer's systems, which way, and what to settle in discovery. Which ATS or HRMS each company runs is not public, so every row is a discovery question first.</p>
-  <div class="tablewrap"><table>
-    <thead><tr><th>System</th><th>Data</th><th>Direction</th><th>Trigger</th><th>Question for discovery</th></tr></thead>
-    <tbody id="intRows"></tbody>
-  </table></div>
-</section>
-
-<!-- 5. FUNNEL -->
-<section id="funnel">
-  <h2>5. Cohort funnel</h2>
-  <p class="sub">How I would read onboarding data: split applicants by the channel they came from and see where each cohort drops. The rates below are illustrative starting assumptions, to be replaced with the customer's own data in week 1.</p>
-  <div class="tabs" id="cohortTabs"></div>
-  <div class="grid g2">
-    <div class="card" id="funnelBars"></div>
+<!-- ============ TAB 2 ============ -->
+<section class="tab" id="tab-audit">
+  <div class="grid">
     <div class="card">
-      <h3>What this cohort tells me</h3>
-      <p id="funnelRead" style="color:var(--muted);font-size:14px;margin:6px 0 12px"></p>
-      <h3>Fix I would test first</h3>
-      <p id="funnelFix" style="color:var(--muted);font-size:14px;margin:6px 0 0"></p>
+      <h2>Paste a bot transcript</h2>
+      <p class="hint">One message per line: <code>[09:01] Bot: text</code> or <code>Candidate: text</code>. Timestamps are optional.</p>
+      <div class="row">
+        <button class="btn ghost" id="sampleWeak" style="margin-top:0">Load weak flow</button>
+        <button class="btn ghost" id="sampleStrong" style="margin-top:0">Load strong flow</button>
+      </div>
+      <textarea id="transcript" rows="18" style="margin-top:10px"></textarea>
+      <button class="btn" id="runAudit">Audit conversation</button>
+    </div>
+    <div>
+      <div class="card">
+        <h2>Audit result</h2>
+        <div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap">
+          <div><div class="score" id="score">-</div><div class="hint">Quality score / 100</div></div>
+          <div class="kpis" id="auditKpis" style="flex:1"></div>
+        </div>
+        <h3>Findings and fixes</h3>
+        <table><thead><tr><th>Severity</th><th>Finding</th><th>Recommended fix</th></tr></thead><tbody id="findings"></tbody></table>
+      </div>
+      <div class="card" style="margin-top:20px"><h2>Annotated transcript</h2><div class="transcript" id="annotated"></div></div>
     </div>
   </div>
 </section>
 
-<!-- 6. ROI -->
-<section id="roi">
-  <h2>6. ROI model for the business case</h2>
-  <p class="sub">The pre-sales version of the conversation: what the customer saves in recruiter time and how many seat-days they get back from faster hiring. Every input is editable. Defaults are my assumptions for the selected account, not company data.</p>
-  <div class="grid g2">
-    <div class="card" id="roiInputs"></div>
+<!-- ============ TAB 3 ============ -->
+<section class="tab" id="tab-funnel">
+  <div class="grid">
     <div class="card">
-      <h3>Monthly result</h3>
-      <div id="roiOut"></div>
-      <p class="note" style="margin-top:12px">Reference points, vendor-stated on talkpush.com: Genpact Philippines cut time to hire from 7 days to 3 and raised recruiter productivity 110%; iQor reports a 23-hour median time to hire; TaskUs reports a 31% cost cut. I use more conservative defaults than these.</p>
+      <h2>Weekly cohort data (CSV)</h2>
+      <p class="hint">First column is the cohort. The rest are funnel stages, in order. Replace with a client's export.</p>
+      <textarea id="csv" rows="14"></textarea>
+      <button class="btn" id="runFunnel">Analyse funnel</button>
+    </div>
+    <div>
+      <div class="card"><h2>Where candidates drop out</h2><div id="funnelChart"></div><p id="leak" style="margin:10px 0 0"></p></div>
+      <div class="card" style="margin-top:20px"><h2>Stage conversion by cohort</h2><div id="cohortTable" style="overflow:auto"></div><p class="hint">Cells more than 10 points below the stage average are flagged. That's where to look for a broken message, a bad time slot or a change in job ads.</p></div>
     </div>
   </div>
 </section>
-
-<!-- 7. GO LIVE -->
-<section id="golive">
-  <h2>7. 3-week go-live plan</h2>
-  <p class="sub">Talkpush says it gets customers live in about three weeks. This is how I would run those three weeks with the Account Manager, with owners on every step.</p>
-  <div class="grid g3" id="weeks"></div>
-</section>
-
-<!-- 8. SPEC -->
-<section id="spec">
-  <h2>8. A spec I would hand to engineering</h2>
-  <p class="sub">One example of turning a rollout need into a clear build request, with the business reason and acceptance criteria up front.</p>
-  <pre id="specText"></pre>
-</section>
-
-<!-- 9. INSIGHTS -->
-<section id="insights">
-  <h2>9. Feedback I would bring back to product</h2>
-  <p class="sub">Patterns I expect to see across India rollouts, written as product insights rather than one-off requests.</p>
-  <div class="grid g3">
-    <div class="card"><span class="pill acc">Voice AI</span><h3>Hinglish and code-switching</h3><p style="font-size:13.5px;color:var(--muted)">Candidates in Noida or Pune often answer in a mix of Hindi and English inside one sentence. Voice screening needs to score fluency for the language the client job needs, not penalise the switch. I would ask for a per-language scoring report on every voice screen.</p></div>
-    <div class="card"><span class="pill acc">Surge</span><h3>A festive surge mode</h3><p style="font-size:13.5px;color:var(--muted)">India's festive season brings hundreds of thousands of temporary hires in a few weeks. A preset that shortens the flow, relaxes non-critical knockouts and doubles interview slots for a set date range would save every quick commerce and retail client the same week of setup.</p></div>
-    <div class="card"><span class="pill acc">Analytics</span><h3>Funnel by pin code</h3><p style="font-size:13.5px;color:var(--muted)">For dark stores and restaurants, distance from home to site predicts no-shows more than any screening answer. Showing drop-off by applicant pin code against store location would let clients move ad spend to the areas that actually turn up.</p></div>
-  </div>
-</section>
-
-<!-- 10. ME -->
-<section id="me">
-  <h2>10. Why me for this seat</h2>
-  <div class="grid g2">
-    <div class="card">
-      <ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.7">
-        <li>7+ years in customer-facing B2B roles across APAC and Southeast Asia, in SaaS, AI and digital advertising.</li>
-        <li>Worked inside two large BPOs, Concentrix and TDCX in Kuala Lumpur, so I have seen high-volume hiring from the floor up. Concentrix is on Talkpush's customer list.</li>
-        <li>Closed enterprise software deals, including Adobe Sign for Infosys, so I know how an ROI case gets built and signed off.</li>
-        <li>Based in Mumbai, comfortable working across Asia time zones and with Hindi, Marathi and English candidates.</li>
-      </ul>
-    </div>
-    <div class="card">
-      <p style="margin:0 0 10px;font-size:14px">I am not an engineer. I built this page myself with AI coding tools, which is the same way I would prototype a workflow, a QA script or a spec before handing it to the team.</p>
-      <p style="margin:0;font-size:14px;color:var(--muted)">The JD asks for someone who can map workflows, push customers toward automation and speak to engineers in specs. This page is my attempt to show that work, done on accounts Talkpush could win in India this quarter.</p>
-    </div>
-  </div>
-</section>
-
 </main>
 
-<footer><div class="wrap">
-  <h3 style="color:var(--text)">Sources</h3>
-  <ul id="srcList" style="padding-left:18px"></ul>
-  <p>Independent work by Chirag Kode, December 2026. Not affiliated with, endorsed by or prepared for any company named on this page. Customer names and results attributed to Talkpush are taken from talkpush.com and are vendor-stated.</p>
-</div></footer>
+<footer>Unofficial work sample by Chirag Kode. Not affiliated with or endorsed by Talkpush. All figures are sample data or assumptions you can edit.</footer>
 
-<script>
-const ACCOUNTS = {
-  bpo: {
-    tab: "BPO site ramp: TaskUs Noida",
-    short: "TaskUs",
-    headline: "TaskUs India",
-    type: "BPO / CX",
-    why: "TaskUs is already a Talkpush customer (vendor-stated, 31% cost cut). Its India footprint is growing fast, so this is an expansion play, not a cold sale.",
-    stats: [["15,000+","staff in India across 6 cities"],["500 to 1,300","planned headcount at the new Noida site in 2026"],["5th","India site, opened Nov 2025"]],
-    signal: "Nov 14, 2025: TaskUs opened its fifth India site at HeritEdge, Noida, with 500+ staff and plans to reach 1,300 in 2026. India leader: Sapna Bhambani, SVP.",
-    srcs:[["Tribune India, Nov 14 2025","https://www.tribuneindia.com/news/business/taskus-continues-india-expansion-launches-new-operations-site-in-noida"]],
-    also: "Same pattern at TP (Teleperformance) India: 90,000+ staff, 44 centres, expanding in six cities (Aug 24, 2026).",
-    alsoSrc:["The CSR Universe, Aug 24 2026","https://thecsruniverse.com/articles/tp-marks-25-years-in-india-workforce-crosses-90-000"],
-    mapSub: "A CX agent hire for a new Noida floor. Volume is steady and the risk is quality: English fluency, typing, and attendance through training.",
-    flow: [
-      ["Attract","WhatsApp click-to-chat ads, referral links from current agents, campus QR codes","Same day"],
-      ["Bot screen","Location, shift fit, notice period, graduate status. Knockouts in first 4 questions","5 min"],
-      ["Voice AI screen","Two-minute English fluency and comprehension check, scored per client account","Within 24h"],
-      ["Assessment","Typing test and situational judgement, sent by link inside the chat","Within 24h"],
-      ["Interview","Ops lead slots booked by the bot, reminders at 24h and 2h","Day 2 to 3"],
-      ["Offer & docs","Offer letter, ID and address proof, education proof collected in chat","Day 3"],
-      ["Push to HRMS","Hired record created in the HR system, background check triggered","Same day"],
-      ["Day one","Training batch, location pin and first-day checklist sent by WhatsApp","Batch start"]
-    ],
-    branches:[
-      "Fails voice screen by a small margin: hold in a 'nurture' pool for an account with a lower English bar instead of rejecting.",
-      "No-show at interview: automatic reschedule offer within 30 minutes, then one recruiter call if still silent.",
-      "Drops after offer: WhatsApp nudge on day 1 and day 3 with a training batch reminder; flag to recruiter on day 4."
-    ],
-    ints:[
-      ["HRMS / ATS (Workday, SuccessFactors, Oracle or in-house)","Hired candidate, job requisition, site, batch","Talkpush to HRMS","Status = Hired","Which system owns the requisition? Does a hire need a req ID before offer?"],
-      ["Background check vendor","Candidate ID, consent, result","Both ways","Offer accepted","Is the vendor API-ready, or do we send a file? Who sees the result?"],
-      ["Assessment tool","Typing speed, score","Assessment to Talkpush","Test complete","Can scores post back automatically so the bot routes without a recruiter?"],
-      ["Workforce planning sheet","Seats needed per batch and date","Sheet to Talkpush","Weekly","Can we read hiring targets per batch so the bot stops booking when a batch is full?"]
-    ],
-    roi:{hires:120, apps:12, mins:18, recruiters:6, salary:45000, ttfBefore:9, ttfAfter:4, seatValue:2500, auto:0.6},
-    spec:{title:"Batch-aware interview booking", why:"A new site hires in training batches. Today a recruiter has to stop bookings by hand when a batch fills, so candidates get booked into slots that no longer lead to a seat."}
-  },
-  qsr: {
-    tab: "QSR store openings: Westlife (McDonald's)",
-    short: "Westlife",
-    headline: "Westlife Foodworld (McDonald's West and South India)",
-    type: "Quick service restaurants",
-    why: "McDonald's is on Talkpush's customer list (vendor-stated). Westlife runs McDonald's in West and South India and plans 60+ new restaurants a year, each needing a full crew before opening day.",
-    stats: [["478","restaurants in 78 cities (May 2026)"],["60+","new restaurants targeted every year"],["48","restaurants added in FY26"]],
-    signal: "May 11, 2026: Westlife Foodworld reported 478 McDonald's restaurants in 78 cities after adding 48 in FY26, and said it targets 60+ new restaurants a year. CEO: Akshay Jatia.",
-    srcs:[["Indian Television, May 11 2026","https://www.indiantelevision.com/mam/westlife-foodworld-targets-60-plus-new-restaurants-annually-after-fy26-revenue-rises-9-per-cent-in-q4/"]],
-    also: "Same pattern at Jubilant FoodWorks: Domino's India added 88 stores in Q2 FY27 to reach 2,601 (Oct 7, 2026).",
-    alsoSrc:["exchange4media, Oct 7 2026","https://www.exchange4media.com/marketing-news/jubilant-foodworks-reports-nearly-12-revenue-growth-in-q2-fy27-158965.html"],
-    mapSub: "A crew hire for a restaurant opening in a new city. The risk is speed and distance: a full crew has to be ready by opening day, and people who live far away stop turning up.",
-    flow: [
-      ["Attract","Hyperlocal Facebook and Instagram ads, QR posters at the site, WhatsApp link","4 weeks before opening"],
-      ["Bot screen","Age, distance from store, shift availability, food handling interest. Answers in Hindi, Marathi, Kannada or English","3 min"],
-      ["Short video or voice answer","One question: why do you want to work here? Scored for clarity and attitude","Same day"],
-      ["Group interview","Bot fills hiring day slots at the site, reminders by WhatsApp","Weekly hiring day"],
-      ["Offer & docs","Offer, ID and address proof, health certificate where needed","Within 48h"],
-      ["Push to HRMS","Crew record, store code, start date","Same day"],
-      ["Day one","Store pin, uniform size, training shift","Opening minus 10 days"]
-    ],
-    branches:[
-      "Lives more than 8 km from the store: offer the nearest existing restaurant instead of rejecting.",
-      "Under the minimum age: polite close and no data kept beyond what the law allows.",
-      "Store crew target reached: switch remaining applicants to a waitlist for the next opening in the same city."
-    ],
-    ints:[
-      ["HRMS / payroll (system to confirm)","Crew hired, store code, start date, wage band","Talkpush to HRMS","Status = Hired","Is there one HRMS for all 478 restaurants, or one per region?"],
-      ["Store opening calendar","Store code, city, opening date, crew target","Sheet or ops system to Talkpush","On new store approval","Who owns the opening calendar, and how far ahead is a date firm?"],
-      ["Scheduling","Hiring day slots per store","Talkpush to store manager calendars","Weekly","Do store managers use a shared calendar, or should Talkpush hold the slots?"],
-      ["Ad platforms","Applicants per ad set and area","Meta to Talkpush analytics","Daily","Can we tag ad sets by store so cost per hire shows per opening?"]
-    ],
-    roi:{hires:900, apps:6, mins:10, recruiters:10, salary:35000, ttfBefore:12, ttfAfter:5, seatValue:900, auto:0.7},
-    spec:{title:"Store-capacity routing", why:"When a new restaurant's crew is full, applicants keep coming from ads already running. Today they get no answer, and the brand loses people who would fit the next store in the same city."}
-  },
-  qcom: {
-    tab: "Dark stores: Blinkit",
-    short: "Blinkit",
-    headline: "Blinkit (quick commerce)",
-    type: "Quick commerce / dark stores",
-    why: "Blinkit is opening dark stores at a pace no recruiter team can match by hand, and festive peaks bring sudden spikes in temporary hiring. This is the case for full automation from first message to first shift.",
-    stats: [["2,027","dark stores at end of Dec 2025"],["3,000","target by March 2027"],["35 to 40%","rise in quick commerce festive hiring (Dec 2026)"]],
-    signal: "Feb 24, 2026: Blinkit had 2,027 stores at the end of December 2025 and targets 3,000 by March 2027. Flipkart Minutes and BigBasket are also adding stores every month.",
-    srcs:[["Business Today, Feb 24 2026","https://www.businesstoday.in/magazine/deep-dive/story/quick-commerce-firms-go-big-on-dark-stores-517751-2026-02-24"],["Free Press Journal, Dec 3 2026","https://www.freepressjournal.in/business/india-adds-up-to-27-lakh-festive-season-jobs-as-hiring-rises-18-20"]],
-    also: "Festive season 2026 added 2.5 to 2.7 lakh temporary jobs in India, with quick commerce hiring up 35 to 40% (Dec 3, 2026).",
-    alsoSrc:["Free Press Journal, Dec 3 2026","https://www.freepressjournal.in/business/india-adds-up-to-27-lakh-festive-season-jobs-as-hiring-rises-18-20"],
-    mapSub: "A picker or packer hire for a new dark store. Volume is huge, roles are simple, and the risk is no-shows and churn in the first two weeks.",
-    flow: [
-      ["Attract","WhatsApp referral links from current staff, local Facebook ads, job board feeds","Rolling"],
-      ["Bot screen","Pin code, shift preference, smartphone, two-wheeler for delivery roles. Under 3 minutes","3 min"],
-      ["Auto-qualify","No interview for picker roles if screen passes; store manager can veto","Instant"],
-      ["Docs","ID, address proof, bank details collected in chat for payroll","Same day"],
-      ["Push to HRMS / vendor","Hire record to in-house HRMS or staffing vendor","Same day"],
-      ["Day one","Store pin, shift time, contact name; check-in by WhatsApp at shift start","Next day"],
-      ["Day 7 check","Bot asks how the first week went; flags early churn risk","Day 7"]
-    ],
-    branches:[
-      "Did not check in on day one: bot asks why within an hour and offers another shift or store.",
-      "Too far from any store: keep in a pool by pin code and contact when a nearer store opens.",
-      "Says the week went badly on day 7: route to the store manager before the person quits."
-    ],
-    ints:[
-      ["HRMS or staffing vendor","Hire, store, shift, payroll details","Talkpush to HRMS or vendor","Status = Hired","Are pickers on payroll or through a staffing vendor? Different vendor per city?"],
-      ["Store launch tracker","Store ID, pin code, go-live date, headcount","Ops system to Talkpush","Daily","Can we read new store dates automatically so hiring starts two weeks before launch?"],
-      ["Attendance system","Shift check-in","Attendance to Talkpush","Each shift","Can first-week attendance feed back, so we measure quality of hire and not only hires?"],
-      ["Job boards","Applicants per source","Boards to Talkpush","Real time","Which boards already work in tier 2 cities, and which are paid per applicant?"]
-    ],
-    roi:{hires:2500, apps:4, mins:8, recruiters:15, salary:30000, ttfBefore:6, ttfAfter:2, seatValue:700, auto:0.8},
-    spec:{title:"Day-one no-show recovery", why:"Quick commerce loses a large share of new hires before their first shift. A no-show today is noticed only when the store manager complains, usually the next day."}
+<script type="module">
+let mermaid=null;
+async function loadMermaid(){
+  try{
+    mermaid=(await import("https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs")).default;
+    mermaid.initialize({ startOnLoad:false, theme:"neutral", flowchart:{ curve:"basis" } });
+  }catch(e){ mermaid=null; }
+}
+
+/* ---------- tabs ---------- */
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active");
+  document.getElementById("tab-"+b.dataset.tab).classList.add("active");
+}));
+
+const $ = id => document.getElementById(id);
+const checked = id => [...document.querySelectorAll(`#${id} input:checked`)].map(i=>i.value);
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = n => Math.round(n).toLocaleString("en-US");
+
+/* ---------- TAB 1: rollout ---------- */
+let specMarkdown = "";
+async function buildRollout(){
+  const client=$("client").value.trim()||"Client";
+  const industry=$("industry").value;
+  const hires=+$("hires").value||0, aph=+$("aph").value||0;
+  const channels=checked("channels"), steps=checked("steps");
+  const langs=$("langs").value.split(",").map(s=>s.trim()).filter(Boolean);
+  const ats=$("ats").value;
+  const mins=+$("mins").value||0, rate=+$("rate").value||0, auto=Math.min(100,Math.max(0,+$("auto").value||0))/100, days=+$("days").value||0;
+
+  /* workflow map */
+  const L=[];
+  L.push("flowchart TD");
+  const ch = channels.length?channels:["Web chat"];
+  ch.forEach((c,i)=>L.push(`  C${i}["${c}"] --> G`));
+  L.push(`  G["Greeting, consent and language choice<br/>${langs.join(" / ")||"English"}"]`);
+  let prev="G", edgeLabel="";
+  const add=(id,label)=>{L.push(`  ${prev} ${edgeLabel?`-- ${edgeLabel} -->`:"-->"} ${id}["${label}"]`);prev=id;edgeLabel="";};
+  if(steps.includes("knockout")){
+    L.push(`  ${prev} --> K{"Knockout questions<br/>shift, location, age, eligibility"}`);
+    L.push(`  K -- fail --> R["Polite close + talent pool tag"]`);
+    prev="K"; edgeLabel="pass";
   }
-};
+  if(steps.includes("voice")) add("V","Voice / English assessment");
+  if(steps.includes("typing")) add("T","Typing test");
+  if(steps.includes("video")) add("VI","One-way video interview");
+  if(steps.includes("schedule")) add("S","Self-schedule interview<br/>reminders 24h + 2h before");
+  if(steps.includes("docs")) add("D","Document collection");
+  add("A", ats.startsWith("None")?"Daily CSV export to recruiters":`Sync candidate + status to ${ats}`);
+  add("H","Recruiter review and offer");
+  L.push(`  ${steps.includes("knockout")?"K":"G"} -. stuck or asks for a human .-> HU["Live recruiter handoff"]`);
+  const src=L.join("\n");
+  const el=$("flow"); el.removeAttribute("data-processed"); el.innerHTML="";
+  try{ if(!mermaid) throw 0; const {svg}=await mermaid.render("m"+Date.now(),src); el.innerHTML=svg; }
+  catch(e){ el.innerHTML="<p class='hint'>Diagram library didn't load. Mermaid source:</p><pre>"+esc(src)+"</pre>"; }
 
-const COHORTS = {
-  whatsapp:{name:"WhatsApp ads",rates:[1,0.78,0.62,0.48,0.40,0.34],read:"Most people start the chat, so the top of the funnel is strong. The biggest drop is between screen and assessment, which usually means the assessment link leaves WhatsApp and people do not come back.",fix:"Keep the assessment inside the chat, or send the link with a reminder 2 hours later if it is not opened."},
-  referral:{name:"Employee referral",rates:[1,0.88,0.76,0.64,0.58,0.53],read:"Referrals finish more steps and show up more. They are the best cohort per hire, but the volume is small and depends on staff knowing the link exists.",fix:"Send every current employee their own referral link by WhatsApp in week 2, and show them which friends are still in progress."},
-  facebook:{name:"Facebook lead ads",rates:[1,0.55,0.41,0.30,0.23,0.18],read:"Cheap volume but weak intent. Almost half never answer the first bot message, so the ad is bringing people who did not expect a chat.",fix:"Change the ad to say 'apply on WhatsApp in 3 minutes' and start the bot with the job and pay, not a greeting."},
-  walkin:{name:"Walk-in QR",rates:[1,0.82,0.70,0.60,0.47,0.44],read:"Walk-ins are close to the site and motivated, so they turn up. The loss is at interview booking: the next slot is often days away.",fix:"Offer same-day interview slots to walk-in cohorts, held back from the general calendar."}
-};
-const STAGES = ["Started chat","Finished screen","Finished assessment","Booked interview","Offer accepted","Started day one"];
+  /* ROI */
+  const applicants=hires*aph;
+  const manualHrs=applicants*mins/60;
+  const savedHrs=manualHrs*auto;
+  const savedCost=savedHrs*rate;
+  const fte=savedHrs/160;
+  const newDays=Math.max(2,Math.round(days*(1-auto*0.5)));
+  $("kpis").innerHTML=[
+    [fmt(applicants),"applicants screened / month"],
+    [fmt(savedHrs)+" h","recruiter hours saved / month"],
+    ["$"+fmt(savedCost),"screening cost saved / month"],
+    [fte.toFixed(1),"recruiter FTEs freed up"],
+    [`${days} → ${newDays} days`,"time to hire (estimate)"]
+  ].map(([v,l])=>`<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
+  $("roiNote").textContent=`Assumes ${mins} min per manual screen at $${rate}/h and ${Math.round(auto*100)}% of screening handled by the bot. Time to hire assumes half of the automated share turns into faster cycle time. Replace with the client's own numbers in discovery.`;
 
-const QA = [
-  ["Knockout questions come in the first four messages",10],
-  ["One question per message; no walls of text",6],
-  ["Candidate can switch language at any point",8],
-  ["Free-text answers are understood or re-asked clearly",7],
-  ["Voice notes are accepted where a typed answer is asked",6],
-  ["No dead ends: every branch leads to a next step or a clear close",10],
-  ["Re-entry works: a candidate who drops can resume where they left",9],
-  ["Consent and privacy message before any personal data is asked",8],
-  ["Opt-out (STOP) works and is honoured across channels",5],
-  ["Handoff to a recruiter happens within the agreed time",8],
-  ["Interview reschedule works from the reminder message",7],
-  ["Voice AI tested on regional accents and noisy backgrounds",8],
-  ["Pay, shift and location are stated before the candidate invests time",8]
-];
+  /* complexity + phases */
+  let weeks=4, risks=[], integ=[];
+  if(!ats.startsWith("None")){weeks+=1; integ.push(`${ats}: map candidate fields, status codes and requisition IDs; agree on sync direction and frequency; get a sandbox tenant before build week.`);}
+  else integ.push("No ATS: agree on a daily CSV export format and owner. Plan the ATS integration as phase 2.");
+  if(langs.length>2){weeks+=1; risks.push(["med",`${langs.length} languages: every message needs a native-speaker review, and knockout answers must be normalised across languages.`]);}
+  if(steps.includes("voice")){weeks+=0.5; risks.push(["med","Voice assessment: agree on the pass score with the client's QA team using 20–30 real recordings before go-live."]);}
+  if(channels.includes("WhatsApp")) risks.push(["high","WhatsApp: message templates need Meta approval and the client's verified business number. Start this in week 1, it is the usual critical path."]);
+  if(channels.includes("LINE")) risks.push(["med","LINE (Thailand): needs the client's LINE Official Account and Messaging API access."]);
+  if(channels.includes("Facebook Messenger")) risks.push(["low","Messenger: confirm page admin access and the 24-hour messaging window for follow-ups."]);
+  if(steps.includes("schedule")) integ.push("Calendar: connect recruiter calendars or interview slots; define no-show rules and reminder timing.");
+  if(steps.includes("docs")) risks.push(["med","Document collection: confirm data-retention rules under local privacy law (PH Data Privacy Act, Thai PDPA) before collecting IDs."]);
+  if(hires>=500) risks.push(["med","High volume: load-test the flow and set an escalation path for peak days (job fairs, campaign launches)."]);
+  risks.push(["low","Change management: recruiters must trust the knockout logic. Share a weekly sample of rejected candidates for the first month."]);
+  weeks=Math.ceil(weeks);
 
-const WEEKS = [
-  ["Week 1: discovery and spec",[
-    "Day 1: kickoff with Account Manager and client HR lead; agree success metrics (time to hire, show rate, cost per hire)",
-    "Day 1 to 2: map the current hiring process as it really runs, step by step, with a recruiter on screen",
-    "Day 2: pull 3 months of hiring data to set the cohort baseline",
-    "Day 3: integration discovery call with client IT; confirm systems, owners, sandbox access",
-    "Day 4: write the rollout spec: flows, knockouts, languages, integrations, reports",
-    "Day 5: client signs off the spec; engineering tickets raised"]],
-  ["Week 2: build, integrate, test",[
-    "Day 6 to 7: build bot flows and voice screens in each language",
-    "Day 7 to 8: connect HRMS or ATS in sandbox; test hire records end to end",
-    "Day 8 to 9: run the bot QA audit with 40 test personas per flow",
-    "Day 9: recruiter training: dashboard, handoffs, overrides",
-    "Day 10: go / no-go review with client and Account Manager"]],
-  ["Week 3: pilot, launch, hypercare",[
-    "Day 11 to 12: soft launch on one site or one city with a capped ad budget",
-    "Day 12 to 13: replay the first 100 transcripts; fix the worst drop-off step",
-    "Day 13: switch on remaining sites; move to production integration",
-    "Day 14 to 15: daily funnel review with client; first ROI read-out",
-    "Day 15: hand over to Account Manager with a 30-day optimisation plan"]]
-];
+  const phases=[
+    ["Discovery","Week 1","Map the current process, agree on KPIs (completion rate, time to hire, recruiter hours) and collect baseline data."],
+    ["Build","Weeks 2–"+(weeks-2),"Configure the flow, copy in all languages, integrations and channel setup."],
+    ["QA","Week "+(weeks-1),"Test every path, language and channel; check bot response time; run 50 test candidates end to end."],
+    ["Pilot","Week "+weeks,"Go live on one site or requisition; daily review of drop-off and recruiter feedback."],
+    ["Scale","Week "+(weeks+1)+" on","Roll out to all sites; move to weekly business reviews against the baseline."]
+  ];
+  const qa=["Every knockout answer routes to the right branch, in every language","Candidate can reach a human from any step","Reminders arrive at the right local time zone","Status changes appear in the ATS within the agreed time","Rejected candidates get a respectful close and a talent-pool tag","Bot replies in under 5 seconds on mobile data"];
 
-let current = "bpo", cohort = "whatsapp";
+  const pill=s=>`<span class="pill ${s}">${s}</span>`;
+  $("spec").innerHTML=`
+    <p><b>${esc(client)}</b> · ${esc(industry)} · ${fmt(hires)} hires/month · ${esc(ch.join(", "))} · estimated <b>${weeks} weeks</b> to pilot.</p>
+    <h3>Phases</h3><table><tr><th>Phase</th><th>When</th><th>What happens</th></tr>${phases.map(p=>`<tr><td>${p[0]}</td><td>${p[1]}</td><td>${p[2]}</td></tr>`).join("")}</table>
+    <h3>Integration scope</h3><ul>${integ.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>
+    <h3>Risks to flag on day one</h3><table><tr><th>Level</th><th>Risk and mitigation</th></tr>${risks.map(r=>`<tr><td>${pill(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</table>
+    <h3>QA checklist</h3><ul>${qa.map(q=>`<li>${q}</li>`).join("")}</ul>`;
 
-function el(tag, attrs={}, html=""){const e=document.createElement(tag);for(const k in attrs)e.setAttribute(k,attrs[k]);e.innerHTML=html;return e;}
-function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
-function fmt(n){return Math.round(n).toLocaleString("en-IN");}
+  specMarkdown=`# Rollout spec: ${client}\n\n${industry} · ${hires} hires/month · Channels: ${ch.join(", ")} · Languages: ${langs.join(", ")} · ATS: ${ats}\n\nEstimated time to pilot: ${weeks} weeks\n\n## Business case (assumptions editable)\n- Applicants screened per month: ${fmt(applicants)}\n- Recruiter hours saved per month: ${fmt(savedHrs)}\n- Screening cost saved per month: $${fmt(savedCost)}\n- Time to hire: ${days} → ${newDays} days (estimate)\n\n## Phases\n${phases.map(p=>`- **${p[0]}** (${p[1]}): ${p[2]}`).join("\n")}\n\n## Integration scope\n${integ.map(i=>"- "+i).join("\n")}\n\n## Risks\n${risks.map(r=>`- [${r[0].toUpperCase()}] ${r[1]}`).join("\n")}\n\n## QA checklist\n${qa.map(q=>"- [ ] "+q).join("\n")}\n\n## Workflow (Mermaid)\n\`\`\`mermaid\n${src}\n\`\`\`\n`;
+}
+$("build").addEventListener("click",buildRollout);
+$("copySpec").addEventListener("click",async()=>{
+  try{await navigator.clipboard.writeText(specMarkdown);$("copied").textContent="Copied.";}
+  catch(e){$("copied").textContent="Copy blocked by the browser. Select the text instead.";}
+});
 
-function renderTabs(){
-  const t=document.getElementById("acctTabs");t.innerHTML="";
-  for(const k in ACCOUNTS){const b=el("button",{class:"tab"+(k===current?" on":"")},esc(ACCOUNTS[k].tab));b.onclick=()=>{current=k;renderAll();};t.appendChild(b);}
+/* ---------- TAB 2: audit ---------- */
+const WEAK=`[09:00] Bot: Hello! Welcome to our recruitment assistant. We are one of the leading BPO companies in the region with over 20 sites and a culture of excellence. We are always looking for talented people to join our growing family. Can you tell me about yourself and why you want to work with us? What is your full name? What is your email?
+[09:04] Candidate: hi po, Maria Santos. maria.s@email.com
+[09:09] Bot: Thank you. Please describe your previous work experience in detail.
+[09:15] Candidate: 1 year customer service sa isang hotel
+[09:21] Bot: Please upload your resume in PDF format.
+[09:30] Candidate: wala po akong PDF, picture lang
+[09:36] Bot: Please upload your resume in PDF format.`;
+const STRONG=`[09:00] Bot: Hi! I'm the hiring assistant for Example BPO. This takes about 5 minutes. We'll use your answers only for this job, see our privacy notice. Continue in English or Tagalog?
+[09:00] Candidate: Tagalog po
+[09:00] Bot: Sige po! Ang trabaho: Customer Service Rep, Makati, night shift, ₱22,000 basic + night differential. Okay po ba ang night shift?
+[09:01] Candidate: opo
+[09:01] Bot: Salamat! Ilang taon na po kayo?
+[09:01] Candidate: 23
+[09:01] Bot: Ayos! Next step: maikling English voice test, 3 minuto lang. Puwede na po ba ngayon?
+[09:02] Candidate: sige
+[09:05] Candidate: (voice test completed)
+[09:05] Bot: Pasado po kayo sa voice test! Pumili ng interview slot: Mon 10am, Mon 2pm, Tue 10am. May tanong? I-type ang "recruiter" para makausap ang tao.
+[09:07] Candidate: Mon 2pm
+[09:07] Bot: Confirmed: Monday 2pm, 5F Ayala Tower, Makati. Magpapadala kami ng reminder 24 hours at 2 hours bago. Salamat, Maria!`;
+
+const TAGALOG=/\b(po|opo|ako|wala|sige|salamat|lang|isang|ang|mga|kayo|hindi|ba)\b/i;
+const THAI=/[\u0E00-\u0E7F]/;
+function parse(text){
+  return text.split(/\n+/).map(l=>l.trim()).filter(Boolean).map(l=>{
+    const m=l.match(/^(?:\[(\d{1,2}):(\d{2})\]\s*)?(bot|candidate|user|agent)\s*:\s*(.*)$/i);
+    if(!m) return null;
+    return {t:m[1]!==undefined?(+m[1])*60+(+m[2]):null, who:/bot|agent/i.test(m[3])?"bot":"cand", text:m[4]};
+  }).filter(Boolean);
 }
-function renderAccount(){
-  const a=ACCOUNTS[current],c=document.getElementById("acctCards");c.innerHTML="";
-  const main=el("div",{class:"card",style:"grid-column:1/-1"});
-  main.innerHTML=`<span class="pill acc">${esc(a.type)}</span><h3 style="font-size:18px">${esc(a.headline)}</h3>
-  <p style="margin:6px 0 8px">${esc(a.why)}</p>
-  <p style="margin:0 0 6px;font-size:14px"><b>Signal.</b> ${esc(a.signal)}</p>
-  <p class="src">Source: ${a.srcs.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join(" · ")}</p>
-  <p style="margin:10px 0 4px;font-size:13.5px;color:var(--muted)">${esc(a.also)}</p>
-  <p class="src">Source: <a href="${a.alsoSrc[1]}" target="_blank" rel="noopener">${esc(a.alsoSrc[0])}</a></p>`;
-  c.appendChild(main);
-  a.stats.forEach(s=>c.appendChild(el("div",{class:"card"},`<div class="stat">${esc(s[0])}</div><div style="color:var(--muted);font-size:13.5px">${esc(s[1])}</div>`)));
-}
-function renderMap(){
-  const a=ACCOUNTS[current];
-  document.getElementById("mapSub").textContent=a.mapSub+" Times in orange are the target for each step.";
-  const f=document.getElementById("flow");f.innerHTML="";
-  a.flow.forEach((s,i)=>f.appendChild(el("div",{class:"node"},`<div class="n">STEP ${i+1}</div><b>${esc(s[0])}</b><div class="d">${esc(s[1])}</div><div class="sla">${esc(s[2])}</div>`)));
-  const b=document.getElementById("branches");b.innerHTML="<h3 style='margin-top:10px'>Exception paths</h3>";
-  a.branches.forEach(x=>b.appendChild(el("div",{class:"branch"},esc(x))));
-}
-function renderQA(){
-  const l=document.getElementById("qaList");if(l.dataset.done)return;l.dataset.done=1;
-  l.innerHTML="<h3>Checklist</h3>";
-  QA.forEach((q,i)=>{const row=el("label",{class:"chk"},`<input type="checkbox" data-w="${q[1]}"><span style="flex:1">${esc(q[0])}</span><span class="w">${q[1]} pts</span>`);l.appendChild(row);});
-  l.addEventListener("change",scoreQA);
-}
-function scoreQA(){
-  const boxes=[...document.querySelectorAll("#qaList input")];
-  const total=QA.reduce((s,q)=>s+q[1],0);
-  const got=boxes.filter(b=>b.checked).reduce((s,b)=>s+ +b.dataset.w,0);
-  const pct=Math.round(got/total*100);
-  document.getElementById("qaScore").textContent=pct+" / 100";
-  document.getElementById("qaBar").style.width=pct+"%";
-  document.getElementById("qaVerdict").textContent= pct===0?"Nothing ticked yet.":pct>=85?"Ready for go-live. Re-audit after the first 500 conversations.":pct>=60?"Soft launch only, on one site with a capped budget, while the open items are fixed.":"Not ready. Fix the unticked items before spending on ads.";
-}
-function renderInts(){
-  const a=ACCOUNTS[current],t=document.getElementById("intRows");t.innerHTML="";
-  a.ints.forEach(r=>t.appendChild(el("tr",{},r.map(c=>`<td>${esc(c)}</td>`).join(""))));
-}
-function renderFunnel(){
-  const tt=document.getElementById("cohortTabs");tt.innerHTML="";
-  for(const k in COHORTS){const b=el("button",{class:"tab"+(k===cohort?" on":"")},esc(COHORTS[k].name));b.onclick=()=>{cohort=k;renderFunnel();};tt.appendChild(b);}
-  const c=COHORTS[cohort],box=document.getElementById("funnelBars");
-  box.innerHTML=`<h3>${esc(c.name)}: out of 1,000 applicants</h3>`;
-  let worst=0,wi=1;
-  c.rates.forEach((r,i)=>{
-    const drop=i?c.rates[i-1]-r:0; if(drop>worst){worst=drop;wi=i;}
-    box.appendChild(el("div",{class:"frow"},`<span>${STAGES[i]}</span><div class="fbar"><i style="width:${r*100}%"></i></div><span>${fmt(r*1000)}${i?`<div class="drop">-${fmt(drop*1000)}</div>`:""}</span>`));
+function audit(){
+  const msgs=parse($("transcript").value);
+  const F=[], flagIdx=new Set();
+  if(!msgs.length){$("findings").innerHTML='<tr><td colspan="3">No messages found. Use "Bot:" and "Candidate:" at the start of each line.</td></tr>';return;}
+  const bots=msgs.filter(m=>m.who==="bot"), cands=msgs.filter(m=>m.who==="cand");
+  const allBot=bots.map(b=>b.text).join(" ");
+  const words=s=>s.split(/\s+/).filter(Boolean).length;
+  let score=100;
+  const add=(sev,find,fix,pts,idx)=>{F.push([sev,find,fix]);score-=pts;if(idx!=null)flagIdx.add(idx);};
+
+  if(!/privacy|consent|data|personal information|pdpa/i.test(allBot)) add("high","No consent or privacy notice before collecting personal data.","Add a one-line privacy notice with a link in the first message, before asking for name or email.",15,0);
+  if(!/salary|₱|php|baht|฿|shift|location|schedule|per month|basic/i.test(allBot)) add("high","The candidate never learns pay, shift or location.","State role, location, shift and pay in the first 2 messages. Candidates who reject the shift should leave early, not after 10 minutes.",12);
+  if(!/recruiter|human|talk to|real person|agent/i.test(allBot)) add("high","No way to reach a human.","Offer a keyword such as \"recruiter\" in every long step, and route to a live inbox.",12);
+  if(!/next step|interview|schedule|confirmed|reminder/i.test(allBot)) add("med","The conversation never tells the candidate what happens next.","End every stage with the next step and when it happens.",8);
+  if(!/minute|min|takes about/i.test(msgs.length?bots[0]?.text||"":"")) add("low","The first message doesn't say how long the chat takes.","Set expectations: \"This takes about 5 minutes.\"",4,0);
+
+  msgs.forEach((m,i)=>{
+    if(m.who!=="bot") return;
+    const q=(m.text.match(/\?/g)||[]).length;
+    if(words(m.text)>45) add("med",`Message ${i+1} is ${words(m.text)} words long.`,"Keep bot messages under 35 words on mobile. Move company background to a link.",5,i);
+    if(q>1) add("med",`Message ${i+1} asks ${q} questions at once.`,"One question per message. Multiple questions lower completion and make answers harder to parse.",5,i);
+    if(i<3 && /tell me about yourself|describe|why do you want/i.test(m.text)) add("med",`Message ${i+1} asks an open-ended question before any knockout.`,"Put quick yes/no knockouts first; save open questions for candidates who already qualify.",5,i);
   });
-  box.appendChild(el("p",{class:"note",style:"margin-top:10px"},`Biggest loss: ${STAGES[wi-1]} to ${STAGES[wi]}. Illustrative rates, not customer data.`));
-  document.getElementById("funnelRead").textContent=c.read;
-  document.getElementById("funnelFix").textContent=c.fix;
+
+  const slow=[];
+  for(let i=1;i<msgs.length;i++){
+    const a=msgs[i-1], b=msgs[i];
+    if(a.who==="cand" && b.who==="bot" && a.t!=null && b.t!=null && b.t-a.t>=2){ slow.push(b.t-a.t); flagIdx.add(i); }
+    const prevBot=[...msgs.slice(0,i)].reverse().find(m=>m.who==="bot");
+    if(b.who==="bot" && prevBot && prevBot.text===b.text) add("high",`The bot repeated the same message at ${i+1} instead of handling the candidate's reply.`,"Add a fallback branch: if a PDF isn't available, accept a photo or skip the upload and let the recruiter collect it later.",10,i);
+  }
+
+  if(slow.length) add("med",`The bot replied slowly ${slow.length} time${slow.length>1?"s":""}, up to ${Math.max(...slow)} minutes.`,"Target under 5 seconds. Delays this long usually mean a human-in-the-loop step or a slow integration call.",6);
+
+  const localCand=cands.some(c=>TAGALOG.test(c.text)||THAI.test(c.text));
+  const localBot=bots.some(b=>TAGALOG.test(b.text)||THAI.test(b.text));
+  if(localCand && !localBot) add("high","The candidate writes in Tagalog or Thai, but the bot only answers in English.","Detect language from the first reply or ask at the start, then keep the whole flow in that language.",10);
+
+  const last=msgs[msgs.length-1];
+  const lastIdx=msgs.length-1;
+  if(last.who==="bot" && /\?|please|upload|send/i.test(last.text) && !/confirmed|salamat, |thank you for/i.test(last.text)) add("high","The conversation ends on an unanswered bot request: likely drop-off point.","Add a reminder after 2 hours and a simpler alternative for the same step.",8,lastIdx);
+
+  score=Math.max(0,Math.min(100,score));
+  const sevOrder={high:0,med:1,low:2};
+  F.sort((a,b)=>sevOrder[a[0]]-sevOrder[b[0]]);
+  $("score").textContent=score;
+  $("score").style.color=score>=80?"var(--good)":score>=55?"var(--warn)":"var(--bad)";
+  const dur=(msgs[0].t!=null && last.t!=null)?(last.t-msgs[0].t)+" min":"n/a";
+  const avgBot=bots.length?Math.round(bots.reduce((s,b)=>s+words(b.text),0)/bots.length):0;
+  $("auditKpis").innerHTML=[[msgs.length,"messages"],[dur,"conversation length"],[avgBot+" words","avg bot message"],[F.filter(f=>f[0]==="high").length,"high-severity issues"]]
+    .map(([v,l])=>`<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
+  $("findings").innerHTML=F.length?F.map(f=>`<tr><td><span class="pill ${f[0]}">${f[0]}</span></td><td>${esc(f[1])}</td><td>${esc(f[2])}</td></tr>`).join(""):'<tr><td><span class="pill low">ok</span></td><td>No issues found.</td><td>Check completion data in the funnel tab next.</td></tr>';
+  $("annotated").innerHTML=msgs.map((m,i)=>`<div class="msg ${m.who==="bot"?"bot":""} ${flagIdx.has(i)?"flag":""}"><div class="who">${i+1}. ${m.who==="bot"?"Bot":"Candidate"}${m.t!=null?" · "+String(Math.floor(m.t/60)).padStart(2,"0")+":"+String(m.t%60).padStart(2,"0"):""}${flagIdx.has(i)?" · flagged":""}</div>${esc(m.text)}</div>`).join("");
 }
-const ROI_FIELDS=[
-  ["hires","Hires per month"],
-  ["apps","Applicants screened per hire"],
-  ["mins","Recruiter minutes per applicant today"],
-  ["auto","Share of screening automated (0 to 1)"],
-  ["salary","Monthly cost of one recruiter (INR)"],
-  ["ttfBefore","Days to hire today"],
-  ["ttfAfter","Days to hire with automation"],
-  ["seatValue","Value of one filled seat per day (INR)"]
-];
-function renderROI(){
-  const a=ACCOUNTS[current],box=document.getElementById("roiInputs");
-  box.innerHTML=`<h3>Inputs for ${esc(a.short)}</h3>`;
-  ROI_FIELDS.forEach(([k,label])=>{
-    box.appendChild(el("label",{class:"in",for:"roi_"+k},esc(label)));
-    const i=el("input",{type:"number",id:"roi_"+k,value:a.roi[k],step:k==="auto"?"0.05":"1",min:"0"});
-    i.oninput=calcROI;box.appendChild(i);
+$("sampleWeak").addEventListener("click",()=>{$("transcript").value=WEAK;audit();});
+$("sampleStrong").addEventListener("click",()=>{$("transcript").value=STRONG;audit();});
+$("runAudit").addEventListener("click",audit);
+
+/* ---------- TAB 3: funnel ---------- */
+const CSV=`cohort,applied,completed_chat,passed_knockout,passed_assessment,interviewed,hired
+Week 1,1200,780,560,330,240,96
+Week 2,1350,880,640,380,270,108
+Week 3,1100,720,520,300,220,90
+Week 4,1420,610,450,270,190,74
+Week 5,1280,840,600,350,250,101
+Week 6,1310,860,620,360,180,72`;
+function funnel(){
+  const rows=$("csv").value.trim().split(/\n+/).map(r=>r.split(",").map(c=>c.trim()));
+  if(rows.length<2){$("funnelChart").innerHTML="Need a header row and at least one cohort.";return;}
+  const head=rows[0], stages=head.slice(1), data=rows.slice(1).filter(r=>r.length===head.length).map(r=>({c:r[0],v:r.slice(1).map(Number)}));
+  const tot=stages.map((_,i)=>data.reduce((s,d)=>s+(d.v[i]||0),0));
+  const conv=stages.slice(1).map((_,i)=>tot[i]?tot[i+1]/tot[i]:0);
+  let leakI=0; conv.forEach((c,i)=>{if(c<conv[leakI])leakI=i;});
+  const nice=s=>s.replace(/_/g," ");
+
+  const W=640, barH=34, gap=12, left=150, H=stages.length*(barH+gap)+10, max=tot[0]||1;
+  let svg=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Funnel totals">`;
+  stages.forEach((s,i)=>{
+    const w=Math.max(2,(W-left-90)*tot[i]/max), y=i*(barH+gap)+5;
+    const isLeak=i===leakI+1;
+    svg+=`<text x="${left-10}" y="${y+barH/2+4}" text-anchor="end" font-size="12" fill="#1b1f24">${esc(nice(s))}</text>`;
+    svg+=`<rect x="${left}" y="${y}" width="${w}" height="${barH}" rx="4" fill="${isLeak?"#c53030":"#2f6fec"}" fill-opacity="${isLeak?0.85:0.75}"/>`;
+    svg+=`<text x="${left+w+8}" y="${y+barH/2+4}" font-size="12" fill="#1b1f24">${fmt(tot[i])}${i?` · ${Math.round(conv[i-1]*100)}%`:""}</text>`;
   });
-  calcROI();
+  svg+="</svg>";
+  $("funnelChart").innerHTML=svg;
+  $("leak").innerHTML=`<b>Lowest stage conversion:</b> ${esc(nice(stages[leakI]))} → ${esc(nice(stages[leakI+1]))}, ${Math.round(conv[leakI]*100)}% move on. Compare it with the client's own baseline before calling it a problem, since some stages are meant to filter hard. The flagged cohorts below show where something changed.`;
+
+  const avg=conv;
+  let t=`<table><tr><th>Cohort</th>${stages.slice(1).map((s,i)=>`<th>${esc(nice(stages[i]))} → ${esc(nice(s))}</th>`).join("")}<th>Applied → hired</th></tr>`;
+  const notes=[];
+  data.forEach(d=>{
+    t+=`<tr><td>${esc(d.c)}</td>`;
+    stages.slice(1).forEach((_,i)=>{
+      const c=d.v[i]?d.v[i+1]/d.v[i]:0, low=(avg[i]-c)>0.10;
+      if(low) notes.push(`${d.c}: ${nice(stages[i])} → ${nice(stages[i+1])} at ${Math.round(c*100)}% vs ${Math.round(avg[i]*100)}% average`);
+      t+=`<td style="${low?"background:#fde8e8;color:#c53030;font-weight:700":""}">${Math.round(c*100)}%</td>`;
+    });
+    t+=`<td>${d.v[0]?(d.v[d.v.length-1]/d.v[0]*100).toFixed(1):0}%</td></tr>`;
+  });
+  t+=`<tr><th>Average</th>${avg.map(a=>`<th>${Math.round(a*100)}%</th>`).join("")}<th>${tot[0]?(tot[tot.length-1]/tot[0]*100).toFixed(1):0}%</th></tr></table>`;
+  if(notes.length) t+=`<h3>Cohorts to investigate</h3><ul>${notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ul>`;
+  $("cohortTable").innerHTML=t;
 }
-function v(k){return parseFloat(document.getElementById("roi_"+k).value)||0;}
-function calcROI(){
-  const screened=v("hires")*v("apps");
-  const hours=screened*v("mins")*Math.min(v("auto"),1)/60;
-  const fte=hours/160;
-  const cost=fte*v("salary");
-  const daysSaved=Math.max(v("ttfBefore")-v("ttfAfter"),0);
-  const seatDays=v("hires")*daysSaved;
-  const seatValue=seatDays*v("seatValue");
-  document.getElementById("roiOut").innerHTML=
-   `<div class="out"><span>Applicants screened</span><b>${fmt(screened)}</b></div>
-    <div class="out"><span>Recruiter hours freed</span><b>${fmt(hours)}</b></div>
-    <div class="out"><span>Recruiters freed for other work</span><b>${fte.toFixed(1)}</b></div>
-    <div class="out"><span>Recruiter cost freed</span><b>₹${fmt(cost)}</b></div>
-    <div class="out"><span>Seat-days recovered from faster hiring</span><b>${fmt(seatDays)}</b></div>
-    <div class="out"><span>Value of seat-days recovered</span><b>₹${fmt(seatValue)}</b></div>
-    <div class="out" style="border:0;font-size:16px"><span>Total monthly value</span><b>₹${fmt(cost+seatValue)}</b></div>`;
-}
-function renderWeeks(){
-  const w=document.getElementById("weeks");if(w.dataset.done)return;w.dataset.done=1;
-  WEEKS.forEach(([t,items])=>w.appendChild(el("div",{class:"card week"},`<h3>${esc(t)}</h3><ul>${items.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>`)));
-}
-function renderSpec(){
-  const a=ACCOUNTS[current],s=a.spec;
-  const body = {
-    bpo:`WHAT
-When a training batch reaches its seat target, stop offering interview slots
-that lead into that batch. Offer the next batch date instead.
+$("runFunnel").addEventListener("click",funnel);
 
-INPUTS
-- Batch list per site: batch ID, start date, seat target (from client sheet, daily sync)
-- Hires counted against each batch (status = Offer accepted)
-
-BEHAVIOUR
-1. Before showing slots, the bot checks remaining seats in the linked batch.
-2. If remaining seats = 0, show slots that feed the next open batch and say its start date.
-3. If no batch is open, add the candidate to a waitlist and tell them when hiring reopens.
-
-ACCEPTANCE CRITERIA
-- No interview is booked into a full batch in a 2-week test (target: 0 cases)
-- Candidates moved to a later batch see its start date in the same message
-- Recruiters see remaining seats per batch on the dashboard
-
-OUT OF SCOPE
-- Changing batch targets from inside Talkpush`,
-    qsr:`WHAT
-When a store's crew target is reached, route new applicants for that store to
-the nearest store in the same city that is still hiring, or to a waitlist.
-
-INPUTS
-- Store list: store code, city, lat/long, opening date, crew target
-- Hires per store (status = Hired)
-- Applicant pin code (asked in screen)
-
-BEHAVIOUR
-1. On screen completion, check the store's remaining crew target.
-2. If full, find stores in the same city within 8 km that are still hiring.
-3. Offer the closest one with its opening date; if none, add to city waitlist.
-4. When a new store opens in that city, message the waitlist first.
-
-ACCEPTANCE CRITERIA
-- 0 applicants left without a reply after a store fills
-- At least 30% of re-routed applicants accept another store (measure in pilot)
-- Cost per hire reported per store code
-
-OUT OF SCOPE
-- Pausing ad sets automatically (phase 2, needs ad platform access)`,
-    qcom:`WHAT
-Detect a day-one no-show within 60 minutes of shift start and try to recover
-the hire before the slot is lost.
-
-INPUTS
-- Shift start time and store for each new hire
-- Check-in event from attendance system, or a WhatsApp "I'm here" reply
-
-BEHAVIOUR
-1. At shift start + 30 min with no check-in, bot sends: "Are you on your way?"
-   with buttons: On my way / Need another shift / Not joining.
-2. "Need another shift": offer the next 3 shifts at the same or nearest store.
-3. "Not joining": ask one reason question, close politely, release the slot.
-4. No reply by +60 min: alert the store manager and mark as at-risk.
-
-ACCEPTANCE CRITERIA
-- Store managers alerted on 100% of silent no-shows within 60 min
-- At least 20% of no-shows rebooked into a later shift (measure in pilot)
-- Reasons for not joining reported weekly by store
-
-OUT OF SCOPE
-- Payroll changes for rebooked hires`
-  }[current];
-  document.getElementById("specText").textContent=`TITLE: ${s.title}  (${a.short} rollout)
-
-WHY
-${s.why}
-
-${body}`;
-}
-function renderSources(){
-  const all={};
-  Object.values(ACCOUNTS).forEach(a=>{a.srcs.forEach(s=>all[s[1]]=s[0]);all[a.alsoSrc[1]]=a.alsoSrc[0];});
-  all["https://www.talkpush.com/"]="Talkpush website: products, customers and vendor-stated results";
-  const ul=document.getElementById("srcList");ul.innerHTML="";
-  for(const u in all)ul.appendChild(el("li",{},`<a href="${u}" target="_blank" rel="noopener">${esc(all[u])}</a>`));
-}
-function renderAll(){renderTabs();renderAccount();renderMap();renderQA();renderInts();renderFunnel();renderROI();renderWeeks();renderSpec();}
-renderAll();renderSources();scoreQA();
+/* ---------- init ---------- */
+$("transcript").value=WEAK; $("csv").value=CSV;
+audit(); funnel();
+loadMermaid().then(buildRollout);
 </script>
 </body>
 </html>
